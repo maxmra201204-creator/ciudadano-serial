@@ -1,0 +1,14 @@
+# docker compose run --rm demo          sensor simulado + monitor (como en el Dockerfile)
+#
+# Con un sensor real conectado por USB, el servicio "monitor" recibe el dispositivo:
+#   docker compose run --rm monitor
+services:
+  demo:
+    build: .
+
+  monitor:
+    build: .
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"          # el adaptador USB-serial del anfitrion
+    command: ["php", "bin/monitor.php", "--puerto", "/dev/ttyUSB0", "--lecturas", "10", "--escuchar", "60"]
+    profiles: ["hardware"]                   # no arranca con "up" si no hay sensor
