@@ -1,0 +1,17 @@
+name: ciudadano-serial
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen (ejecuta las pruebas de transmision)
+        run: docker build -t ciudadano/serial .
+
+      - name: Demostracion con el sensor simulado (incendio)
+        run: docker run --rm ciudadano/serial
